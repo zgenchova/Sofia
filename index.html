@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="https://openlayers.org/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My openlayer portal</title>
+  </head>
+  <body>
+    
+    <div class="grid-container">
+
+      <div class="header">
+        <img src="ггф лого.png" alt="" style="width: 60px; height: 60px;vertical-align: middle;">
+        <span style="vertical-align: middle;">Курсов проект на Златка Генчова, ф.н. 8GG0800055, Област София </span>
+
+      </div>
+
+      <div class="left">
+
+        <div class="sidebar">
+          <h3 class="title">Базови карти</h3>
+          <input type="radio" id="osm" name="basepayerbutton" value="OSM" checked>
+          <lable for="osm">Open Street Map</lable>
+          <br>
+          <input type="radio" id="googlesat" name="basepayerbutton" value="GoogleSat">
+          <lable for="googlesat">Google Satellite</lable>
+        </div>
+
+        <div class="toc">
+          <h3 class="title">Слоеве за област София</h3>
+
+          <div class="Layer-item">
+
+              <div class="layer-header">
+                <input type="checkbox" id="Sofiasoil" name="Sofiasoil" value="Sofiasoil" checked>
+                <button type="button" class= "layer-toggle">Почви</button>
+                <button type="button" class="downloadbtn" id="downsoil"><img src="Button download.png"></button>
+              </div>
+
+              <div class="opacity-row" hidden>
+                <input type="range" class="opacity-slider" data-layer="Sofiasoil" min="0" max="1" step="0.05" value="1">
+              </div>
+
+
+          </div>    
+
+          <input type="checkbox" id="Sofiamun" name="Sofiamun" value="Sofiamun" checked>
+          <lable for="Sofiamun">Общини</lable><br> 
+
+          <input type="checkbox" id="Sofiadistrict" name="Sofiadistrict" value="Sofiadistrict" checked>
+          <lable for="Sofiadistrict">Областна граница</lable><br> 
+
+          <input type="checkbox" id="Sofiariver" name="Sofiariver" value="Sofiariver" checked>
+          <lable for="Sofiariver">Реки</lable><br> 
+
+          <input type="checkbox" id="Sofiasettl" name=" Sofiasettl" value="Sofiasettl" checked>
+          <lable for=" Sofiasettl">Населени места</lable><br> 
+
+        </div>
+
+      </div>
+
+    <div class="right">
+      <div id="map"></div> 
+      <form>
+        <select id ="Myprojection">
+          <option value="EPSG:7801" selected>BGS2005 CCS</option>
+          <option value="EPSG:7800">BGS2005 UTM35</option>
+        </select>
+
+      </form>
+    </div>
+
+    </div>
+    
+    <div id="map"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
